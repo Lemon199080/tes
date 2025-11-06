@@ -1,0 +1,16 @@
+name: Test Trigger
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "koncoll"
+        default: "No Name"
+        required: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Say Hello
+      run: echo "Hello ${{ github.event.inputs.name }}"
